@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozinha - Esfiharia dos Croods</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome para ícones mais bonitos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="imagens/favicon.png">
+
+    <!-- Meta -->
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="robots" content="noindex, nofollow">
+
+    <style>
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --bg-card-hover: #1a4a7a;
+            --accent: #ff8c42;
+            --accent-dark: #d4551f;
+            --accent-light: #ffb347;
+            --success: #4CAF50;
+            --success-dark: #2E7D32;
+            --success-light: #81C784;
+            --warning: #FF9800;
+            --warning-dark: #E65100;
+            --danger: #f44336;
+            --danger-dark: #c62828;
+            --info: #29B6F6;
+            --info-dark: #0277BD;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c5d6;
+            --text-muted: #7a8ba3;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255, 140, 66, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(15, 52, 96, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(255, 140, 66, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           LOADING SCREEN
+           ============================================ */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-icon {
+            font-size: 3.5rem;
+            animation: loadingBounce 1s ease-in-out infinite;
+            color: var(--accent);
+        }
+
+        @keyframes loadingBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(-5deg); }
+            75% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .loading-title {
+            font-family: 'Caveat Brush', cursive;
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .loading-dots {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .loading-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: loadingDot 1.2s ease-in-out infinite;
+        }
+
+        .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes loadingDot {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ============================================
+           TELA DE LOGIN
+           ============================================ */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .login-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .login-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2.5rem;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 20px 60px var(--shadow);
+            animation: loginSlideUp 0.6s ease-out;
+        }
+
+        @keyframes loginSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-lock-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            border: 3px solid var(--accent-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(255, 140, 66, 0.4);
+        }
+
+        .login-lock-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .login-title {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .login-input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            padding-left: 3.5rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 3px;
+            text-align: center;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .login-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.15);
+        }
+
+        .login-input-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 140, 66, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn i {
+            font-size: 1rem;
+        }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: none;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .login-error.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* ============================================
+           CABEÇALHO
+           ============================================ */
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .header-brand-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(255, 140, 66, 0.3);
+        }
+
+        .header-brand-icon i {
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .header-brand-text h1 {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.5rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .header-brand-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .header-status {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .status-dot-live {
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulseDot 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.5); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(76, 175, 80, 0); }
+        }
+
+        .status-text {
+            font-size: 0.85rem;
+            color: var(--success-light);
+            font-weight: 600;
+        }
+
+        .header-clock {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--glass);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .header-clock i {
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .header-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .header-btn i {
+            font-size: 0.9rem;
+        }
+
+        .header-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .header-btn-danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* ============================================
+           PAINEL DE ESTATÍSTICAS
+           ============================================ */
+        .stats-panel {
+            max-width: 1400px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .stat-card-pendente::before { background: var(--warning); }
+        .stat-card-preparo::before { background: var(--info); }
+        .stat-card-pronto::before { background: var(--success); }
+        .stat-card-entregue::before { background: var(--accent); }
+        .stat-card-total::before { background: linear-gradient(90deg, var(--accent), var(--success)); }
+        .stat-card-faturamento::before { background: linear-gradient(90deg, var(--success), #00E676); }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .stat-icon {
+            margin-bottom: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .stat-card-pendente .stat-icon { color: var(--warning); }
+        .stat-card-preparo .stat-icon { color: var(--info); }
+        .stat-card-pronto .stat-icon { color: var(--success); }
+        .stat-card-entregue .stat-icon { color: var(--accent); }
+        .stat-card-total .stat-icon { color: var(--text-secondary); }
+        .stat-card-faturamento .stat-icon { color: #00E676; }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-card-pendente .stat-number { color: var(--warning); }
+        .stat-card-preparo .stat-number { color: var(--info); }
+        .stat-card-pronto .stat-number { color: var(--success); }
+        .stat-card-entregue .stat-number { color: var(--accent-light); }
+        .stat-card-faturamento .stat-number { color: #00E676; font-size: 1.8rem; }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           BARRA DE FILTROS E AÇÕES
+           ============================================ */
+        .controls-bar {
+            max-width: 1400px;
+            margin: 0 auto 1.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .controls-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .filter-tab:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .filter-tab-count {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .filter-tab.active .filter-tab-count {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .controls-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            padding-left: 2.5rem;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            width: 200px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            width: 260px;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .btn-refresh {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .btn-refresh:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: rotate(180deg);
+        }
+
+        .sort-select {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 0.6rem 1rem;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .sort-select:focus {
+            border-color: var(--accent);
+        }
+
+        .sort-select option {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           GRID DE PEDIDOS
+           ============================================ */
+        .pedidos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2rem;
+        }
+
+        .pedidos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.2rem;
+        }
+
+        /* ============================================
+           CARD DO PEDIDO
+           ============================================ */
+        .pedido-card {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: var(--transition);
+            animation: cardFadeIn 0.5s ease-out;
+            position: relative;
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pedido-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px var(--shadow);
+            border-color: rgba(255, 140, 66, 0.3);
+        }
+
+        .pedido-card.status-pendente { border-left: 4px solid var(--warning); }
+        .pedido-card.status-preparo { border-left: 4px solid var(--info); }
+        .pedido-card.status-pronto { border-left: 4px solid var(--success); }
+        .pedido-card.status-entregue {
+            border-left: 4px solid var(--text-muted);
+            opacity: 0.7;
+        }
+        .pedido-card.status-entregue:hover { opacity: 0.9; }
+
+        .pedido-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.2rem 1.2rem 0.8rem;
+            gap: 0.5rem;
+        }
+
+        .pedido-numero-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .pedido-numero {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.8rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .pedido-novo-badge {
+            background: var(--danger);
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulseBadge 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .pedido-status-badge {
+            padding: 0.35rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            white-space: nowrap;
+        }
+
+        .badge-pendente {
+            background: rgba(255, 152, 0, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .badge-preparo {
+            background: rgba(41, 182, 246, 0.15);
+            color: var(--info);
+            border: 1px solid rgba(41, 182, 246, 0.3);
+        }
+
+        .badge-pronto {
+            background: rgba(76, 175, 80, 0.15);
+            color: var(--success-light);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .badge-entregue {
+            background: rgba(122, 139, 163, 0.15);
+            color: var(--text-muted);
+            border: 1px solid rgba(122, 139, 163, 0.3);
+        }
+
+        .pedido-data {
+            padding: 0 1.2rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .pedido-tempo-decorrido {
+            background: rgba(255, 140, 66, 0.1);
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .pedido-cliente {
+            padding: 0 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cliente-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .cliente-row-icon {
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            color: var(--text-muted);
+        }
+
+        .cliente-row-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            min-width: 65px;
+        }
+
+        .cliente-row-value {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .tipo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tipo-retirada {
+            background: rgba(41, 182, 246, 0.15);
+            color: var(--info);
+            border: 1px solid rgba(41, 182, 246, 0.2);
+        }
+
+        .tipo-entrega {
+            background: rgba(255, 152, 0, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 152, 0, 0.2);
+        }
+
+        .pagamento-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pagamento-pix {
+            background: rgba(0, 184, 169, 0.15);
+            color: #00E5CC;
+            border: 1px solid rgba(0, 184, 169, 0.3);
+        }
+
+        .pagamento-local {
+            background: rgba(255, 215, 0, 0.15);
+            color: #FFD700;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .status-pago-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 0.3rem;
+        }
+
+        .status-pago-sim {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--success-light);
+        }
+
+        .status-pago-nao {
+            background: rgba(244, 67, 54, 0.2);
+            color: #ff8a80;
+        }
+
+        .pedido-endereco {
+            padding: 0 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .endereco-box {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .pedido-observacao {
+            padding: 0 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .observacao-box {
+            background: rgba(255, 152, 0, 0.08);
+            border: 1px solid rgba(255, 152, 0, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--warning);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .pedido-itens {
+            padding: 0 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .itens-header {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .item-row {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .item-info { flex: 1; }
+
+        .item-nome {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .item-extras {
+            font-size: 0.8rem;
+            color: var(--accent-light);
+            margin-top: 0.2rem;
+        }
+
+        .item-qtd {
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .item-preco {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            min-width: 70px;
+            text-align: right;
+        }
+
+        .pedido-totais {
+            padding: 0 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .total-row-label { color: var(--text-muted); }
+        .total-row-value { color: var(--text-secondary); font-weight: 500; }
+        .total-desconto .total-row-value { color: var(--success-light); }
+
+        .total-final {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .total-final .total-row-label {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .total-final .total-row-value {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .pedido-actions {
+            padding: 1rem 1.2rem;
+            background: var(--glass);
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            text-decoration: none;
+        }
+
+        .action-btn:hover { transform: translateY(-2px); }
+        .action-btn:active { transform: translateY(0); }
+
+        .btn-preparar {
+            background: linear-gradient(135deg, var(--info), var(--info-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(41, 182, 246, 0.3);
+        }
+
+        .btn-pronto {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-entregar {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 140, 66, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-excluir {
+            background: var(--glass);
+            color: var(--danger);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            flex: 0;
+            min-width: auto;
+            padding: 0.8rem;
+        }
+
+        .btn-excluir:hover {
+            background: rgba(244, 67, 54, 0.15);
+        }
+
+        /* ============================================
+           ESTADO VAZIO
+           ============================================ */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .empty-icon {
+            margin-bottom: 1rem;
+            opacity: 0.5;
+            font-size: 5rem;
+            color: var(--text-muted);
+        }
+
+        .empty-title {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 2rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9000;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 0.8rem;
+        }
+
+        .toast {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 300px;
+            max-width: 400px;
+            box-shadow: 0 8px 30px var(--shadow);
+            animation: toastSlideIn 0.4s ease-out;
+            transition: var(--transition);
+        }
+
+        .toast.removing {
+            animation: toastSlideOut 0.3s ease-in forwards;
+        }
+
+        @keyframes toastSlideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes toastSlideOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100px); }
+        }
+
+        .toast-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .toast-message { font-size: 0.9rem; color: var(--text-secondary); flex: 1; }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.2rem;
+            transition: var(--transition);
+        }
+
+        .toast-close:hover { color: var(--text-primary); }
+
+        .toast-success { border-left: 4px solid var(--success); }
+        .toast-warning { border-left: 4px solid var(--warning); }
+        .toast-danger { border-left: 4px solid var(--danger); }
+        .toast-info { border-left: 4px solid var(--info); }
+
+        /* ============================================
+           MODAL DE CONFIRMAÇÃO
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            animation: modalFadeIn 0.3s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-icon {
+            margin-bottom: 1rem;
+            font-size: 3.5rem;
+            color: var(--warning);
+        }
+
+        .modal-title {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.6rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-message {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-btn-confirm {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            color: white;
+        }
+
+        .modal-btn-danger {
+            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            color: white;
+        }
+
+        .modal-btn-cancel {
+            background: var(--glass);
+            color: var(--text-secondary);
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-btn:hover { transform: translateY(-2px); }
+
+        /* ============================================
+           AUTO-REFRESH BAR
+           ============================================ */
+        .auto-refresh-bar {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .auto-refresh-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.6rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .refresh-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        .refresh-countdown {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .header-status {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .controls-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-tabs {
+                justify-content: center;
+            }
+
+            .controls-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .search-input, .search-input:focus {
+                width: 100%;
+            }
+
+            .pedidos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toast-container {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+
+            .toast {
+                min-width: auto;
+                max-width: none;
+            }
+
+            .pedido-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+
+            .stat-card { padding: 1rem; }
+            .stat-number { font-size: 2rem; }
+            .header-brand-text h1 { font-size: 1.2rem; }
+
+            .filter-tab {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--bg-card); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--bg-card-hover); }
+
+        /* ============================================
+           IMPRESSÃO
+           ============================================ */
+        @media print {
+            .header, .controls-bar, .auto-refresh-bar,
+            .toast-container, .pedido-actions,
+            .login-screen, .loading-screen {
+                display: none !important;
+            }
+
+            body { background: white; color: black; }
+
+            .pedido-card {
+                break-inside: avoid;
+                border: 1px solid #ccc;
+                background: white;
+            }
+
+            .stat-card { border: 1px solid #ccc; background: white; }
+            .stat-number { color: black; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- LOADING SCREEN                               -->
+    <!-- ============================================ -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-icon"><i class="fas fa-utensils"></i></div>
+            <p class="loading-title">Carregando Cozinha...</p>
+            <div class="loading-dots">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TELA DE LOGIN                                -->
+    <!-- ============================================ -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-lock-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2 class="login-title">Painel da Cozinha</h2>
+            <p class="login-subtitle">Esfiharia dos Croods - Área Restrita</p>
+
+            <div class="login-input-group">
+                <span class="login-input-icon">
+                    <i class="fas fa-key"></i>
+                </span>
+                <input
+                    type="password"
+                    id="loginSenha"
+                    class="login-input"
+                    placeholder="Digite a senha"
+                    maxlength="20"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button class="login-btn" onclick="fazerLogin()" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> ENTRAR
+            </button>
+
+            <p class="login-error" id="loginError">
+                <i class="fas fa-exclamation-circle"></i> Senha incorreta! Tente novamente.
+            </p>
+
+            <!-- REMOVIDO: Dica da senha -->
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAINEL PRINCIPAL                             -->
+    <!-- ============================================ -->
+    <div id="painelPrincipal" style="display: none;">
+
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-brand">
+                    <div class="header-brand-icon">
+                        <i class="fas fa-fire-burner"></i>
+                    </div>
+                    <div class="header-brand-text">
+                        <h1>Cozinha dos Croods</h1>
+                        <p>Painel de Gerenciamento</p>
+                    </div>
+                </div>
+
+                <div class="header-status">
+                    <div class="status-indicator">
+                        <div class="status-dot-live"></div>
+                        <span class="status-text">Online</span>
+                    </div>
+                    <div class="header-clock">
+                        <i class="far fa-clock"></i>
+                        <span id="headerClock">00:00:00</span>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="header-btn" onclick="toggleSom()" id="btnSom" title="Som de Notificação">
+                        <i class="fas fa-volume-high" id="somIcon"></i>
+                        <span id="somStatus">ON</span>
+                    </button>
+                    <button class="header-btn" onclick="imprimirPedidos()" title="Imprimir">
+                        <i class="fas fa-print"></i>
+                        Imprimir
+                    </button>
+                    <button class="header-btn" onclick="exportarPedidos()" title="Exportar">
+                        <i class="fas fa-download"></i>
+                        Exportar
+                    </button>
+                    <button class="header-btn header-btn-danger" onclick="confirmarLimparPedidos()" title="Limpar">
+                        <i class="fas fa-trash-can"></i>
+                        Limpar
+                    </button>
+                    <button class="header-btn header-btn-danger" onclick="fazerLogout()" title="Sair">
+                        <i class="fas fa-right-from-bracket"></i>
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Painel de Estatísticas -->
+        <section class="stats-panel">
+            <div class="stats-grid">
+                <div class="stat-card stat-card-pendente">
+                    <div class="stat-icon"><i class="fas fa-bell"></i></div>
+                    <div class="stat-number" id="statPendentes">0</div>
+                    <div class="stat-label">Pendentes</div>
+                </div>
+                <div class="stat-card stat-card-preparo">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number" id="statPreparo">0</div>
+                    <div class="stat-label">Em Preparo</div>
+                </div>
+                <div class="stat-card stat-card-pronto">
+                    <div class="stat-icon"><i class="fas fa-circle-check"></i></div>
+                    <div class="stat-number" id="statProntos">0</div>
+                    <div class="stat-label">Prontos</div>
+                </div>
+                <div class="stat-card stat-card-entregue">
+                    <div class="stat-icon"><i class="fas fa-truck"></i></div>
+                    <div class="stat-number" id="statEntregues">0</div>
+                    <div class="stat-label">Entregues</div>
+                </div>
+                <div class="stat-card stat-card-total">
+                    <div class="stat-icon"><i class="fas fa-file-lines"></i></div>
+                    <div class="stat-number" id="statTotal">0</div>
+                    <div class="stat-label">Total Hoje</div>
+                </div>
+                <div class="stat-card stat-card-faturamento">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-number" id="statFaturamento">R$ 0</div>
+                    <div class="stat-label">Faturamento</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Controles -->
+        <div class="controls-bar">
+            <div class="controls-content">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="filtrarPedidos('todos')" id="tab-todos">
+                        <i class="fas fa-layer-group"></i> Todos <span class="filter-tab-count" id="count-todos">0</span>
+                    </button>
+                    <button class="filter-tab" onclick="filtrarPedidos('pendente')" id="tab-pendente">
+                        <i class="fas fa-hourglass-start"></i> Pendentes <span class="filter-tab-count" id="count-pendente">0</span>
+                    </button>
+                    <button class="filter-tab" onclick="filtrarPedidos('preparo')" id="tab-preparo">
+                        <i class="fas fa-fire"></i> Preparo <span class="filter-tab-count" id="count-preparo">0</span>
+                    </button>
+                    <button class="filter-tab" onclick="filtrarPedidos('pronto')" id="tab-pronto">
+                        <i class="fas fa-check"></i> Prontos <span class="filter-tab-count" id="count-pronto">0</span>
+                    </button>
+                    <button class="filter-tab" onclick="filtrarPedidos('entregue')" id="tab-entregue">
+                        <i class="fas fa-box"></i> Entregues <span class="filter-tab-count" id="count-entregue">0</span>
+                    </button>
+                </div>
+
+                <div class="controls-actions">
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input
+                            type="text"
+                            class="search-input"
+                            id="searchInput"
+                            placeholder="Buscar pedido..."
+                            oninput="buscarPedido()"
+                        >
+                    </div>
+                    <select class="sort-select" id="sortSelect" onchange="ordenarPedidos()">
+                        <option value="recente">Mais Recentes</option>
+                        <option value="antigo">Mais Antigos</option>
+                        <option value="valor-maior">Maior Valor</option>
+                        <option value="valor-menor">Menor Valor</option>
+                    </select>
+                    <button class="btn-refresh" onclick="carregarPedidos()" title="Atualizar">
+                        <i class="fas fa-rotate"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de Auto-Refresh -->
+        <div class="auto-refresh-bar">
+            <div class="auto-refresh-content">
+                <div class="refresh-indicator"></div>
+                <span>Atualização automática em</span>
+                <span class="refresh-countdown" id="refreshCountdown">10</span>
+                <span>segundos</span>
+            </div>
+        </div>
+
+        <!-- Grid de Pedidos -->
+        <div class="pedidos-container">
+            <div class="pedidos-grid" id="pedidosGrid">
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <h3 class="empty-title">Nenhum pedido ainda</h3>
+                    <p class="empty-subtitle">Novos pedidos aparecerão aqui automaticamente</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TOAST CONTAINER                              -->
+    <!-- ============================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================ -->
+    <!-- MODAL DE CONFIRMAÇÃO                         -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modalContent">
+            <div class="modal-icon" id="modalIcon">
+                <i class="fas fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="modal-title" id="modalTitle">Confirmar Ação</h3>
+            <p class="modal-message" id="modalMessage">Tem certeza que deseja realizar esta ação?</p>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" onclick="fecharModal()">
+                    <i class="fas fa-xmark"></i> Cancelar
+                </button>
+                <button class="modal-btn modal-btn-confirm" id="modalBtnConfirm" onclick="">
+                    <i class="fas fa-check"></i> Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCRIPT PRINCIPAL                             -->
+    <!-- ============================================ -->
+    <script src="cozinha.js"></script>
+
+    <!-- Script de Inicialização e Proteção -->
+    <script>
+        // ==========================================
+        // PROTEÇÃO BÁSICA DO CÓDIGO
+        // ==========================================
+        
+        // Desabilitar clique direito
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Desabilitar teclas de desenvolvedor
+        document.addEventListener('keydown', function(e) {
+            // F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+I (DevTools)
+            if (e.ctrlKey && e.shiftKey && e.key === 'I') {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+J (Console)
+            if (e.ctrlKey && e.shiftKey && e.key === 'J') {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+U (View Source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+C (Inspect Element)
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Detectar DevTools aberto (básico)
+        (function() {
+            var devtools = /./;
+            devtools.toString = function() {
+                this.opened = true;
+            }
+            console.log('%c', devtools);
+        })();
+
+        // ==========================================
+        // SISTEMA DE LOGIN COM SENHA PROTEGIDA
+        // ==========================================
+        
+        // Senha codificada (16042225)
+        var _0x = ['\x31','\x36','\x30','\x34','\x32','\x32','\x32','\x35'];
+        function getSenha() {
+            return _0x.join('');
+        }
+
+        function fazerLogin() {
+            var senhaDigitada = document.getElementById('loginSenha').value;
+            var loginError = document.getElementById('loginError');
+            var loginScreen = document.getElementById('loginScreen');
+            var painelPrincipal = document.getElementById('painelPrincipal');
+
+            if (senhaDigitada === getSenha()) {
+                loginError.classList.remove('show');
+                loginScreen.classList.add('hidden');
+                painelPrincipal.style.display = 'block';
+                
+                // Salvar sessão
+                sessionStorage.setItem('cozinhaLogado', 'true');
+                
+                // Inicializar sistema (se existir função no cozinha.js)
+                if (typeof inicializarSistema === 'function') {
+                    inicializarSistema();
+                }
+                if (typeof carregarPedidos === 'function') {
+                    carregarPedidos();
+                }
+            } else {
+                loginError.classList.add('show');
+                document.getElementById('loginSenha').value = '';
+                document.getElementById('loginSenha').focus();
+            }
+        }
+
+        function fazerLogout() {
+            sessionStorage.removeItem('cozinhaLogado');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('painelPrincipal').style.display = 'none';
+            document.getElementById('loginSenha').value = '';
+        }
+
+        // Verificar sessão ao carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            if (sessionStorage.getItem('cozinhaLogado') === 'true') {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('painelPrincipal').style.display = 'block';
+            }
+        });
+
+        // ==========================================
+        // LOADING SCREEN
+        // ==========================================
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var loading = document.getElementById('loadingScreen');
+                if (loading) {
+                    loading.classList.add('hidden');
+                    setTimeout(function() {
+                        loading.style.display = 'none';
+                    }, 600);
+                }
+            }, 1000);
+        });
+
+        // ==========================================
+        // RELÓGIO DO HEADER
+        // ==========================================
+        function atualizarRelogio() {
+            var now = new Date();
+            var horas = String(now.getHours()).padStart(2, '0');
+            var minutos = String(now.getMinutes()).padStart(2, '0');
+            var segundos = String(now.getSeconds()).padStart(2, '0');
+            var clockEl = document.getElementById('headerClock');
+            if (clockEl) {
+                clockEl.textContent = horas + ':' + minutos + ':' + segundos;
+            }
+        }
+        setInterval(atualizarRelogio, 1000);
+        atualizarRelogio();
+
+        // ==========================================
+        // LOGIN COM ENTER
+        // ==========================================
+        var loginInput = document.getElementById('loginSenha');
+        if (loginInput) {
+            loginInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    fazerLogin();
+                }
+            });
+            loginInput.focus();
+        }
+    </script>
+
+</body>
+</html>

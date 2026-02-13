@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💳 Confirmar PIX - Esfiharia dos Croods</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+
+    <!-- Meta -->
+    <meta name="theme-color" content="#2d2416">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <style>
+        /* ============================================
+           RESET & VARIÁVEIS
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --stone-dark: #2d2416;
+            --stone-medium: #5a4a3a;
+            --stone-light: #8b7355;
+            --sand: #d4a574;
+            --sand-light: #e8c9a0;
+            --clay: #c9753d;
+            --orange: #ff8c42;
+            --orange-dark: #d4551f;
+            --orange-light: #ffb347;
+            --red-rock: #d4551f;
+            --moss: #7a9b76;
+            --moss-dark: #5a7a56;
+            --success: #4CAF50;
+            --success-dark: #2E7D32;
+            --success-light: #81C784;
+            --warning: #FF9800;
+            --warning-dark: #E65100;
+            --danger: #f44336;
+            --danger-dark: #c62828;
+            --info: #29B6F6;
+            --pix-green: #00B8A9;
+            --pix-dark: #008C7E;
+            --text-dark: #2d2416;
+            --text-medium: #5a4a3a;
+            --text-light: #8b7355;
+            --text-white: #ffffff;
+            --bg-cave: linear-gradient(135deg, #2d2416, #5a4a3a);
+            --bg-sand: linear-gradient(180deg, #d4a574 0%, #8b7355 100%);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-lg: rgba(0, 0, 0, 0.5);
+            --glass-cave: rgba(45, 36, 22, 0.85);
+            --glass-light: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-full: 50px;
+            --transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           BODY & BACKGROUND
+           ============================================ */
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: var(--bg-cave);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 140, 66, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 165, 116, 0.05) 0%, transparent 50%),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.02) 2px,
+                    rgba(0, 0, 0, 0.02) 4px
+                );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           LOADING SCREEN
+           ============================================ */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--stone-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-bone {
+            font-size: 4rem;
+            animation: loadingSwing 1s ease-in-out infinite;
+        }
+
+        @keyframes loadingSwing {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .loading-title {
+            font-family: 'Caveat Brush', cursive;
+            color: var(--orange);
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            text-shadow: 2px 2px 0 var(--red-rock);
+        }
+
+        .loading-rocks {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1.2rem;
+        }
+
+        .loading-rock {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--orange);
+            animation: rockBounce 1.2s ease-in-out infinite;
+        }
+
+        .loading-rock:nth-child(2) { animation-delay: 0.2s; }
+        .loading-rock:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes rockBounce {
+            0%, 100% { transform: translateY(0); opacity: 0.3; }
+            50% { transform: translateY(-12px); opacity: 1; }
+        }
+
+        /* ============================================
+           TELA DE LOGIN
+           ============================================ */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-cave);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .login-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .login-card {
+            background: var(--glass-light);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 60px var(--shadow-lg);
+            border: 4px solid var(--orange);
+            animation: loginAppear 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes loginAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--orange), var(--red-rock), var(--orange));
+        }
+
+        .login-cave-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 0.8rem;
+            animation: loginIconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes loginIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .login-title {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 0 rgba(255, 140, 66, 0.3);
+        }
+
+        .login-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .login-description {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            padding: 0.8rem;
+            background: rgba(255, 140, 66, 0.1);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 140, 66, 0.2);
+        }
+
+        .login-input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            padding-left: 3.2rem;
+            background: white;
+            border: 3px solid var(--stone-light);
+            border-radius: var(--radius-md);
+            font-size: 1.2rem;
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 4px;
+            text-align: center;
+            color: var(--text-dark);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .login-input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 4px rgba(255, 140, 66, 0.15);
+        }
+
+        .login-input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--orange), var(--red-rock));
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(255, 140, 66, 0.4);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 140, 66, 0.5);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: none;
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .login-footer {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(139, 115, 85, 0.2);
+        }
+
+        .login-footer-text {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .login-footer-brand {
+            font-family: 'Caveat Brush', cursive;
+            color: var(--orange);
+            font-size: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        /* ============================================
+           CABEÇALHO PRINCIPAL
+           ============================================ */
+        .header {
+            background: linear-gradient(to bottom, var(--stone-dark), var(--stone-medium));
+            padding: 1.2rem 1.5rem;
+            border-bottom: 4px solid var(--clay);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .header-brand-icon {
+            font-size: 2rem;
+            animation: headerBoneFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes headerBoneFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+        }
+
+        .header-brand-text h1 {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.4rem;
+            color: var(--orange);
+            text-shadow: 2px 2px 0 var(--red-rock);
+            line-height: 1;
+        }
+
+        .header-brand-text p {
+            font-size: 0.75rem;
+            color: var(--sand);
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .header-status-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(76, 175, 80, 0.15);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-full);
+        }
+
+        .status-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: statusPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.5); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(76, 175, 80, 0); }
+        }
+
+        .status-label {
+            font-size: 0.8rem;
+            color: var(--success-light);
+            font-weight: 600;
+        }
+
+        .header-btn-sair {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--sand);
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-sm);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .header-btn-sair:hover {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* ============================================
+           INFO BAR
+           ============================================ */
+        .info-bar {
+            max-width: 900px;
+            margin: 1rem auto 0;
+            padding: 0 1rem;
+        }
+
+        .info-bar-content {
+            background: var(--glass-light);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border: 2px solid rgba(255, 140, 66, 0.3);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .info-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .info-bar-icon {
+            font-size: 1.5rem;
+            animation: infoPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes infoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .info-bar-text {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .info-bar-text span {
+            color: var(--orange);
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.1rem;
+        }
+
+        .info-bar-counter {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .counter-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .counter-aguardando {
+            background: rgba(255, 152, 0, 0.15);
+            color: var(--warning);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .counter-confirmado {
+            background: rgba(76, 175, 80, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        /* ============================================
+           CONTEÚDO PRINCIPAL
+           ============================================ */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem;
+            padding-bottom: 3rem;
+        }
+
+        /* ============================================
+           CARD DE PEDIDO AGUARDANDO PIX
+           ============================================ */
+        .pedido-pix-card {
+            background: var(--glass-light);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 25px var(--shadow);
+            border: 3px solid var(--stone-light);
+            transition: var(--transition);
+            animation: cardSlideIn 0.5s ease-out;
+            position: relative;
+        }
+
+        @keyframes cardSlideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pedido-pix-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px var(--shadow);
+            border-color: var(--orange);
+        }
+
+        .pedido-pix-card.confirmado {
+            border-color: var(--success);
+            opacity: 0.75;
+        }
+
+        .pedido-pix-card.confirmado:hover {
+            opacity: 0.9;
+        }
+
+        /* Barra de Status do Card */
+        .card-status-bar {
+            height: 5px;
+            width: 100%;
+        }
+
+        .card-status-bar.aguardando {
+            background: linear-gradient(90deg, var(--warning), var(--orange), var(--warning));
+            background-size: 200% 100%;
+            animation: statusBarShimmer 2s linear infinite;
+        }
+
+        @keyframes statusBarShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .card-status-bar.confirmado {
+            background: linear-gradient(90deg, var(--success), var(--success-light));
+        }
+
+        /* Cabeçalho do Card */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.2rem 1.2rem 0.8rem;
+            gap: 0.5rem;
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card-numero {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 2rem;
+            color: var(--red-rock);
+            line-height: 1;
+            text-shadow: 1px 1px 0 rgba(212, 85, 31, 0.2);
+        }
+
+        .card-novo-badge {
+            background: var(--danger);
+            color: white;
+            padding: 0.15rem 0.6rem;
+            border-radius: var(--radius-full);
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: novoPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes novoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .card-status-pill {
+            padding: 0.35rem 0.8rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .pill-aguardando {
+            background: rgba(255, 152, 0, 0.12);
+            color: var(--warning-dark);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .pill-aguardando .pill-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--warning);
+            border-radius: 50%;
+            animation: statusPulse 1.5s ease-in-out infinite;
+        }
+
+        .pill-confirmado {
+            background: rgba(76, 175, 80, 0.12);
+            color: var(--success-dark);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        /* Corpo do Card */
+        .card-body {
+            padding: 0 1.2rem 1rem;
+        }
+
+        /* Informações do Cliente */
+        .card-info-section {
+            margin-bottom: 0.8rem;
+        }
+
+        .card-info-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+        }
+
+        .card-info-icon {
+            font-size: 1rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .card-info-label {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            min-width: 60px;
+        }
+
+        .card-info-value {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-info-value a {
+            color: var(--pix-green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .card-info-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* Horário do Pedido */
+        .card-time-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.7rem;
+            background: rgba(255, 140, 66, 0.1);
+            border: 1px solid rgba(255, 140, 66, 0.2);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            color: var(--orange-dark);
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        .card-elapsed {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Itens do Pedido (resumo) */
+        .card-itens-section {
+            margin-bottom: 1rem;
+        }
+
+        .card-itens-title {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.1rem;
+            color: var(--red-rock);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .card-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0.8rem;
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .card-item-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .card-item-qty {
+            background: var(--orange);
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .card-item-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .card-item-extras {
+            font-size: 0.75rem;
+            color: var(--orange-dark);
+            font-weight: 600;
+        }
+
+        .card-item-price {
+            font-weight: 600;
+            color: var(--text-medium);
+            flex-shrink: 0;
+        }
+
+        /* Total do Pedido */
+        .card-total-section {
+            margin-bottom: 1rem;
+        }
+
+        .card-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.3rem 0;
+        }
+
+        .card-total-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .card-total-value {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            font-weight: 500;
+        }
+
+        .card-total-desconto .card-total-value {
+            color: var(--pix-green);
+        }
+
+        .card-total-final {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 2px dashed rgba(139, 115, 85, 0.3);
+        }
+
+        .card-total-final .card-total-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .card-total-final .card-total-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--red-rock);
+            font-family: 'Caveat Brush', cursive;
+        }
+
+        /* Endereço */
+        .card-endereco {
+            margin-bottom: 0.8rem;
+        }
+
+        .card-endereco-box {
+            background: rgba(41, 182, 246, 0.08);
+            border: 1px solid rgba(41, 182, 246, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .card-endereco-icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Observação */
+        .card-observacao {
+            margin-bottom: 0.8rem;
+        }
+
+        .card-observacao-box {
+            background: rgba(255, 152, 0, 0.08);
+            border: 1px solid rgba(255, 152, 0, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--warning-dark);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .card-observacao-icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Ações do Card */
+        .card-actions {
+            padding: 1rem 1.2rem;
+            background: rgba(212, 165, 116, 0.08);
+            border-top: 2px solid rgba(212, 165, 116, 0.15);
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .card-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 0.9rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-confirmar {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            color: white;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+            animation: btnGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes btnGlow {
+            0%, 100% { box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4); }
+            50% { box-shadow: 0 5px 30px rgba(76, 175, 80, 0.7); }
+        }
+
+        .btn-confirmar:hover {
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-confirmar:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            animation: none;
+            transform: none !important;
+        }
+
+        .btn-whatsapp-card {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            flex: 0;
+            min-width: auto;
+            padding: 0.9rem 1.2rem;
+        }
+
+        .btn-whatsapp-card:hover {
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .card-actions-confirmed {
+            justify-content: center;
+        }
+
+        .confirmed-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(76, 175, 80, 0.12);
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--success-dark);
+        }
+
+        .confirmed-badge-icon {
+            font-size: 1.3rem;
+        }
+
+        .confirmed-badge-time {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-left: 0.5rem;
+        }
+
+        /* ============================================
+           ESTADO VAZIO
+           ============================================ */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            animation: emptyFade 0.6s ease-out;
+        }
+
+        @keyframes emptyFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+            animation: emptyFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes emptyFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .empty-title {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 2rem;
+            color: var(--sand);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .empty-subtitle {
+            color: var(--sand);
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .empty-hint {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            color: var(--sand);
+            opacity: 0.6;
+        }
+
+        /* ============================================
+           TOAST NOTIFICATIONS
+           ============================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 9000;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 0.6rem;
+        }
+
+        .toast {
+            background: var(--glass-light);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 280px;
+            max-width: 380px;
+            box-shadow: 0 8px 30px var(--shadow);
+            animation: toastIn 0.4s ease-out;
+            border: 2px solid transparent;
+        }
+
+        .toast.removing {
+            animation: toastOut 0.3s ease-in forwards;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100px); }
+        }
+
+        .toast-success { border-color: var(--success); }
+        .toast-warning { border-color: var(--warning); }
+        .toast-danger { border-color: var(--danger); }
+
+        .toast-icon { font-size: 1.3rem; flex-shrink: 0; }
+
+        .toast-text {
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0.2rem;
+            transition: var(--transition);
+        }
+
+        .toast-close:hover {
+            color: var(--danger);
+        }
+
+        /* ============================================
+           MODAL DE CONFIRMAÇÃO
+           ============================================ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--glass-light);
+            border: 4px solid var(--orange);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            animation: modalBounce 0.4s ease-out;
+            box-shadow: 0 20px 60px var(--shadow-lg);
+        }
+
+        @keyframes modalBounce {
+            from { opacity: 0; transform: scale(0.85) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-title {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-message {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .modal-pedido-info {
+            background: rgba(255, 140, 66, 0.1);
+            border: 1px solid rgba(255, 140, 66, 0.2);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .modal-pedido-num {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.3rem;
+            color: var(--red-rock);
+        }
+
+        .modal-pedido-detail {
+            font-size: 0.85rem;
+            color: var(--text-medium);
+            margin-top: 0.3rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-btn-confirm {
+            background: linear-gradient(135deg, var(--success), var(--success-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .modal-btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .modal-btn-cancel {
+            background: rgba(139, 115, 85, 0.15);
+            color: var(--text-medium);
+            border: 2px solid var(--stone-light);
+        }
+
+        .modal-btn-cancel:hover {
+            background: rgba(244, 67, 54, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* ============================================
+           AUTO-REFRESH BAR
+           ============================================ */
+        .refresh-bar {
+            max-width: 900px;
+            margin: 1rem auto 0;
+            padding: 0 1rem;
+        }
+
+        .refresh-bar-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            color: var(--sand);
+        }
+
+        .refresh-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: statusPulse 2s ease-in-out infinite;
+        }
+
+        .refresh-countdown {
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            max-width: 900px;
+            margin: 2rem auto 0;
+            padding: 0 1rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            padding: 1rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-brand {
+            font-family: 'Caveat Brush', cursive;
+            font-size: 1.2rem;
+            color: var(--orange);
+            text-shadow: 1px 1px 0 var(--red-rock);
+        }
+
+        .footer-text {
+            font-size: 0.75rem;
+            color: var(--sand);
+            opacity: 0.5;
+            margin-top: 0.3rem;
+        }
+
+        /* ============================================
+           RESPONSIVIDADE
+           ============================================ */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .info-bar-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .card-actions {
+                flex-direction: column;
+            }
+
+            .card-btn {
+                min-width: auto;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .toast-container {
+                left: 1rem;
+                right: 1rem;
+                bottom: 1rem;
+            }
+
+            .toast {
+                min-width: auto;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-brand-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .card-numero {
+                font-size: 1.6rem;
+            }
+
+            .login-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* ============================================
+           SCROLLBAR
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--stone-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--stone-medium);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--stone-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- LOADING SCREEN                               -->
+    <!-- ============================================ -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-bone">🦴</div>
+            <p class="loading-title">Carregando Painel PIX...</p>
+            <div class="loading-rocks">
+                <div class="loading-rock"></div>
+                <div class="loading-rock"></div>
+                <div class="loading-rock"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TELA DE LOGIN                                -->
+    <!-- ============================================ -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <span class="login-cave-icon">🦴</span>
+            <h2 class="login-title">Confirmar PIX</h2>
+            <p class="login-subtitle">Esfiharia dos Croods</p>
+            <p class="login-description">
+                📱 Este painel é para a pessoa que controla o banco.
+                Quando o PIX de um pedido cair, confirme aqui e o cliente será notificado automaticamente.
+            </p>
+
+            <div class="login-input-group">
+                <span class="login-input-icon">🔑</span>
+                <input
+                    type="password"
+                    id="loginSenha"
+                    class="login-input"
+                    placeholder="••••••"
+                    maxlength="20"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button class="login-btn" onclick="fazerLogin()" id="loginBtn">
+                ENTRAR 🦴
+            </button>
+
+            <p class="login-error" id="loginError">❌ Senha incorreta!</p>
+
+            <div class="login-footer">
+                <p class="login-footer-text">Área restrita para administradores</p>
+                <p class="login-footer-brand">🦴 Esfiharia dos Croods 🦴</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAINEL PRINCIPAL                             -->
+    <!-- ============================================ -->
+    <div id="painelPrincipal" style="display: none;">
+
+        <!-- Cabeçalho -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-brand">
+                    <span class="header-brand-icon">💳</span>
+                    <div class="header-brand-text">
+                        <h1>Confirmar PIX</h1>
+                        <p>Painel de Pagamentos</p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="header-status-pill">
+                        <div class="status-pulse"></div>
+                        <span class="status-label">Monitorando</span>
+                    </div>
+                    <button class="header-btn-sair" onclick="fazerLogout()">
+                        🚪 Sair
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra de Informação -->
+        <div class="info-bar">
+            <div class="info-bar-content">
+                <div class="info-bar-left">
+                    <span class="info-bar-icon">💰</span>
+                    <div class="info-bar-text">
+                        Pedidos PIX: <span id="totalPedidosPix">0</span>
+                    </div>
+                </div>
+                <div class="info-bar-counter">
+                    <div class="counter-badge counter-aguardando">
+                        ⏳ Aguardando: <strong id="countAguardando">0</strong>
+                    </div>
+                    <div class="counter-badge counter-confirmado">
+                        ✅ Confirmados: <strong id="countConfirmados">0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de Auto-Refresh -->
+        <div class="refresh-bar">
+            <div class="refresh-bar-content">
+                <div class="refresh-dot"></div>
+                <span>Atualiza em</span>
+                <span class="refresh-countdown" id="refreshCountdown">5</span>
+                <span>segundos</span>
+            </div>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content" id="mainContent">
+            <!-- Pedidos serão inseridos aqui via JS -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🦴</div>
+                <h3 class="empty-title">Nenhum pedido PIX</h3>
+                <p class="empty-subtitle">Quando um cliente pagar via PIX, o pedido aparecerá aqui</p>
+                <div class="empty-hint">
+                    💡 Esta página atualiza automaticamente a cada 5 segundos
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-brand">🦴 Esfiharia dos Croods 🦴</p>
+                <p class="footer-text">Painel de Confirmação de PIX</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TOAST CONTAINER                              -->
+    <!-- ============================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================ -->
+    <!-- MODAL DE CONFIRMAÇÃO                         -->
+    <!-- ============================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon" id="modalIcon">💰</div>
+            <h3 class="modal-title" id="modalTitle">Confirmar PIX Recebido?</h3>
+            <p class="modal-message" id="modalMessage">Tem certeza que o PIX deste pedido já caiu na conta?</p>
+            <div class="modal-pedido-info" id="modalPedidoInfo">
+                <!-- Preenchido via JS -->
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" onclick="fecharModal()">Cancelar</button>
+                <button class="modal-btn modal-btn-confirm" id="modalBtnConfirm">
+                    ✅ Sim, PIX Recebido!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCRIPTS                                      -->
+    <!-- ============================================ -->
+    <script>
+        // ========================================
+        // CONFIGURAÇÕES
+        // ========================================
+        var SENHA_PAINEL = 'croods123';
+        var STORAGE_KEY = 'croods_pedidos_pix';
+        var REFRESH_INTERVAL = 5;
+        var refreshCountdown = REFRESH_INTERVAL;
+        var refreshTimer = null;
+        var pedidoParaConfirmar = null;
+
+        // ========================================
+        // LOADING SCREEN
+        // ========================================
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var loading = document.getElementById('loadingScreen');
+                if (loading) {
+                    loading.classList.add('hidden');
+                    setTimeout(function() {
+                        loading.style.display = 'none';
+                    }, 600);
+                }
+            }, 800);
+        });
+
+        // ========================================
+        // LOGIN
+        // ========================================
+        var loginInput = document.getElementById('loginSenha');
+        if (loginInput) {
+            loginInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') fazerLogin();
+            });
+            loginInput.focus();
+        }
+
+        function fazerLogin() {
+            var senha = document.getElementById('loginSenha').value;
+            var loginError = document.getElementById('loginError');
+
+            if (senha === SENHA_PAINEL) {
+                localStorage.setItem('confirmar_pix_logado', 'true');
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('painelPrincipal').style.display = 'block';
+                loginError.classList.remove('show');
+                carregarPedidos();
+                iniciarAutoRefresh();
+                mostrarToast('success', '✅ Login realizado com sucesso!');
+            } else {
+                loginError.classList.add('show');
+                document.getElementById('loginSenha').value = '';
+                document.getElementById('loginSenha').focus();
+
+                setTimeout(function() {
+                    loginError.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        function fazerLogout() {
+            localStorage.removeItem('confirmar_pix_logado');
+            if (refreshTimer) clearInterval(refreshTimer);
+            document.getElementById('painelPrincipal').style.display = 'none';
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginSenha').value = '';
+            document.getElementById('loginSenha').focus();
+        }
+
+        // Verificar sessão salva
+        if (localStorage.getItem('confirmar_pix_logado') === 'true') {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('painelPrincipal').style.display = 'block';
+            carregarPedidos();
+            iniciarAutoRefresh();
+        }
+
+        // ========================================
+        // AUTO REFRESH
+        // ========================================
+        function iniciarAutoRefresh() {
+            refreshCountdown = REFRESH_INTERVAL;
+            atualizarRefreshDisplay();
+
+            if (refreshTimer) clearInterval(refreshTimer);
+
+            refreshTimer = setInterval(function() {
+                refreshCountdown--;
+                atualizarRefreshDisplay();
+
+                if (refreshCountdown <= 0) {
+                    refreshCountdown = REFRESH_INTERVAL;
+                    carregarPedidos();
+                }
+            }, 1000);
+        }
+
+        function atualizarRefreshDisplay() {
+            var el = document.getElementById('refreshCountdown');
+            if (el) el.textContent = refreshCountdown;
+        }
+
+        // ========================================
+        // CARREGAR E RENDERIZAR PEDIDOS
+        // ========================================
+        function carregarPedidos() {
+            var pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+
+            // Filtrar apenas pedidos PIX
+            var pedidosPix = pedidos.filter(function(p) {
+                return p.metodoPagamento === 'pix';
+            });
+
+            // Ordenar: não confirmados primeiro, depois por número decrescente
+            pedidosPix.sort(function(a, b) {
+                if (a.pixConfirmado === b.pixConfirmado) {
+                    return b.numero - a.numero;
+                }
+                return a.pixConfirmado ? 1 : -1;
+            });
+
+            // Contar
+            var aguardando = 0;
+            var confirmados = 0;
+            pedidosPix.forEach(function(p) {
+                if (p.pixConfirmado) {
+                    confirmados++;
+                } else {
+                    aguardando++;
+                }
+            });
+
+            document.getElementById('totalPedidosPix').textContent = pedidosPix.length;
+            document.getElementById('countAguardando').textContent = aguardando;
+            document.getElementById('countConfirmados').textContent = confirmados;
+
+            renderizarPedidos(pedidosPix);
+        }
+
+        function renderizarPedidos(pedidos) {
+            var mainContent = document.getElementById('mainContent');
+            var emptyState = document.getElementById('emptyState');
+
+            // Remover cards antigos (manter o empty state)
+            var cardsAntigos = mainContent.querySelectorAll('.pedido-pix-card');
+            for (var i = 0; i < cardsAntigos.length; i++) {
+                cardsAntigos[i].remove();
+            }
+
+            if (pedidos.length === 0) {
+                if (emptyState) emptyState.style.display = 'block';
+                return;
+            }
+
+            if (emptyState) emptyState.style.display = 'none';
+
+            for (var j = 0; j < pedidos.length; j++) {
+                var card = criarCardPedido(pedidos[j]);
+                mainContent.insertBefore(card, emptyState);
+            }
+        }
+
+        function criarCardPedido(pedido) {
+            var isConfirmado = pedido.pixConfirmado || false;
+            var numFormatado = String(pedido.numero).padStart(4, '0');
+
+            // Criar o card
+            var card = document.createElement('div');
+            card.className = 'pedido-pix-card' + (isConfirmado ? ' confirmado' : '');
+            card.id = 'card-' + pedido.numero;
+
+            // ---- Status Bar ----
+            var statusBar = document.createElement('div');
+            statusBar.className = 'card-status-bar ' + (isConfirmado ? 'confirmado' : 'aguardando');
+            card.appendChild(statusBar);
+
+            // ---- Header ----
+            var header = document.createElement('div');
+            header.className = 'card-header';
+
+            var headerLeft = document.createElement('div');
+            headerLeft.className = 'card-header-left';
+
+            var numero = document.createElement('span');
+            numero.className = 'card-numero';
+            numero.textContent = '#' + numFormatado;
+            headerLeft.appendChild(numero);
+
+            if (!isConfirmado) {
+                var novoBadge = document.createElement('span');
+                novoBadge.className = 'card-novo-badge';
+                novoBadge.textContent = 'NOVO';
+                headerLeft.appendChild(novoBadge);
+            }
+
+            header.appendChild(headerLeft);
+
+            var statusPill = document.createElement('span');
+            if (isConfirmado) {
+                statusPill.className = 'card-status-pill pill-confirmado';
+                statusPill.innerHTML = '✅ PIX Confirmado';
+            } else {
+                statusPill.className = 'card-status-pill pill-aguardando';
+                statusPill.innerHTML = '<span class="pill-dot"></span> Aguardando PIX';
+            }
+            header.appendChild(statusPill);
+
+            card.appendChild(header);
+
+            // ---- Body ----
+            var body = document.createElement('div');
+            body.className = 'card-body';
+
+            // Info do cliente
+            var infoSection = document.createElement('div');
+            infoSection.className = 'card-info-section';
+
+            // Nome
+            infoSection.appendChild(criarInfoRow('👤', 'Nome:', pedido.cliente.nome));
+
+            // Telefone com link
+            var telefoneLink = document.createElement('a');
+            telefoneLink.href = 'tel:' + pedido.cliente.telefone;
+            telefoneLink.textContent = pedido.cliente.telefone;
+            var telRow = criarInfoRow('📞', 'Tel:', '');
+            telRow.querySelector('.card-info-value').innerHTML = '';
+            telRow.querySelector('.card-info-value').appendChild(telefoneLink);
+            infoSection.appendChild(telRow);
+
+            // Tipo entrega
+            var tipoTexto = pedido.cliente.tipoEntrega === 'retirada' ? '🏪 Retirada' : '🚚 Entrega';
+            infoSection.appendChild(criarInfoRow('📦', 'Tipo:', tipoTexto));
+
+            // Pagamento
+            infoSection.appendChild(criarInfoRow('💳', 'Pag:', '💳 PIX'));
+
+            body.appendChild(infoSection);
+
+            // Horário
+            if (pedido.data) {
+                var timeBadge = document.createElement('div');
+                timeBadge.className = 'card-time-badge';
+                timeBadge.innerHTML = '🕐 ' + pedido.data;
+
+                // Tempo decorrido
+                var elapsed = calcularTempoDecorrido(pedido.data);
+                if (elapsed) {
+                    var elapsedSpan = document.createElement('span');
+                    elapsedSpan.className = 'card-elapsed';
+                    elapsedSpan.textContent = '(' + elapsed + ' atrás)';
+                    timeBadge.appendChild(elapsedSpan);
+                }
+
+                body.appendChild(timeBadge);
+            }
+
+            // Endereço
+            if (pedido.cliente.tipoEntrega === 'entrega' && pedido.cliente.endereco) {
+                var enderecoDiv = document.createElement('div');
+                enderecoDiv.className = 'card-endereco';
+                enderecoDiv.style.marginTop = '0.8rem';
+
+                var enderecoBox = document.createElement('div');
+                enderecoBox.className = 'card-endereco-box';
+                enderecoBox.innerHTML = '<span class="card-endereco-icon">📍</span>' +
+                    '<span>' + pedido.cliente.endereco + '</span>';
+                enderecoDiv.appendChild(enderecoBox);
+                body.appendChild(enderecoDiv);
+            }
+
+            // Observação
+            if (pedido.observacao) {
+                var obsDiv = document.createElement('div');
+                obsDiv.className = 'card-observacao';
+
+                var obsBox = document.createElement('div');
+                obsBox.className = 'card-observacao-box';
+                obsBox.innerHTML = '<span class="card-observacao-icon">📝</span>' +
+                    '<span>' + pedido.observacao + '</span>';
+                obsDiv.appendChild(obsBox);
+                body.appendChild(obsDiv);
+            }
+
+            // Itens
+            if (pedido.itens && pedido.itens.length > 0) {
+                var itensSection = document.createElement('div');
+                itensSection.className = 'card-itens-section';
+                itensSection.style.marginTop = '0.8rem';
+
+                var itensTitle = document.createElement('div');
+                itensTitle.className = 'card-itens-title';
+                itensTitle.textContent = '🦴 Itens do Pedido:';
+                itensSection.appendChild(itensTitle);
+
+                for (var i = 0; i < pedido.itens.length; i++) {
+                    var item = pedido.itens[i];
+                    var itemRow = document.createElement('div');
+                    itemRow.className = 'card-item-row';
+
+                    var itemInfo = document.createElement('div');
+                    itemInfo.className = 'card-item-info';
+
+                    var itemQty = document.createElement('span');
+                    itemQty.className = 'card-item-qty';
+                    itemQty.textContent = item.quantidade + 'x';
+                    itemInfo.appendChild(itemQty);
+
+                    var itemNameWrapper = document.createElement('div');
+                    var itemName = document.createElement('div');
+                    itemName.className = 'card-item-name';
+                    itemName.textContent = item.nome;
+                    itemNameWrapper.appendChild(itemName);
+
+                    if (item.extras && item.extras.length > 0) {
+                        var itemExtras = document.createElement('div');
+                        itemExtras.className = 'card-item-extras';
+                        itemExtras.textContent = '+ ' + item.extras.join(' + ');
+                        itemNameWrapper.appendChild(itemExtras);
+                    }
+
+                    itemInfo.appendChild(itemNameWrapper);
+                    itemRow.appendChild(itemInfo);
+
+                    var itemPrice = document.createElement('span');
+                    itemPrice.className = 'card-item-price';
+                    itemPrice.textContent = 'R$ ' + item.precoTotal.toFixed(2);
+                    itemRow.appendChild(itemPrice);
+
+                    itensSection.appendChild(itemRow);
+                }
+
+                body.appendChild(itensSection);
+            }
+
+            // Totais
+            var totalSection = document.createElement('div');
+            totalSection.className = 'card-total-section';
+
+            if (pedido.desconto && pedido.desconto > 0) {
+                // Subtotal
+                var subRow = criarTotalRow('Subtotal:', 'R$ ' + pedido.totalOriginal.toFixed(2));
+                totalSection.appendChild(subRow);
+
+                // Desconto
+                var descRow = criarTotalRow('Desconto PIX (5%):', '- R$ ' + pedido.desconto.toFixed(2));
+                descRow.className = 'card-total-row card-total-desconto';
+                totalSection.appendChild(descRow);
+            }
+
+            // Total final
+            var finalRow = criarTotalRow('Total a Receber:', 'R$ ' + pedido.total.toFixed(2));
+            finalRow.className = 'card-total-row card-total-final';
+            totalSection.appendChild(finalRow);
+
+            body.appendChild(totalSection);
+
+            card.appendChild(body);
+
+            // ---- Actions ----
+            var actions = document.createElement('div');
+            actions.className = 'card-actions' + (isConfirmado ? ' card-actions-confirmed' : '');
+
+            if (isConfirmado) {
+                var confirmedBadge = document.createElement('div');
+                confirmedBadge.className = 'confirmed-badge';
+
+                var badgeIcon = document.createElement('span');
+                badgeIcon.className = 'confirmed-badge-icon';
+                badgeIcon.textContent = '✅';
+                confirmedBadge.appendChild(badgeIcon);
+
+                var badgeText = document.createTextNode('PIX Confirmado');
+                confirmedBadge.appendChild(badgeText);
+
+                if (pedido.horaConfirmacaoPix) {
+                    var badgeTime = document.createElement('span');
+                    badgeTime.className = 'confirmed-badge-time';
+                    badgeTime.textContent = pedido.horaConfirmacaoPix;
+                    confirmedBadge.appendChild(badgeTime);
+                }
+
+                actions.appendChild(confirmedBadge);
+            } else {
+                // Botão confirmar
+                var btnConfirmar = document.createElement('button');
+                btnConfirmar.className = 'card-btn btn-confirmar';
+                btnConfirmar.innerHTML = '✅ CONFIRMAR PIX';
+                btnConfirmar.setAttribute('data-pedido', pedido.numero);
+                btnConfirmar.onclick = function() {
+                    var num = parseInt(this.getAttribute('data-pedido'));
+                    abrirModalConfirmacao(num);
+                };
+                actions.appendChild(btnConfirmar);
+
+                // Botão WhatsApp
+                if (pedido.cliente.telefone) {
+                    var telLimpo = pedido.cliente.telefone.replace(/\D/g, '');
+                    if (telLimpo.length === 11) telLimpo = '55' + telLimpo;
+
+                    var btnWpp = document.createElement('a');
+                    btnWpp.className = 'card-btn btn-whatsapp-card';
+                    btnWpp.href = 'https://wa.me/' + telLimpo +
+                        '?text=' + encodeURIComponent('Olá ' + pedido.cliente.nome +
+                        '! 🦴 Sobre o pedido #' + numFormatado + ' da Esfiharia dos Croods.');
+                    btnWpp.target = '_blank';
+                    btnWpp.rel = 'noopener noreferrer';
+                    btnWpp.innerHTML = '📱';
+                    btnWpp.title = 'Contatar via WhatsApp';
+                    actions.appendChild(btnWpp);
+                }
+            }
+
+            card.appendChild(actions);
+
+            return card;
+        }
+
+        // ========================================
+        // HELPERS
+        // ========================================
+        function criarInfoRow(icon, label, value) {
+            var row = document.createElement('div');
+            row.className = 'card-info-row';
+
+            var iconEl = document.createElement('span');
+            iconEl.className = 'card-info-icon';
+            iconEl.textContent = icon;
+            row.appendChild(iconEl);
+
+            var labelEl = document.createElement('span');
+            labelEl.className = 'card-info-label';
+            labelEl.textContent = label;
+            row.appendChild(labelEl);
+
+            var valueEl = document.createElement('span');
+            valueEl.className = 'card-info-value';
+            valueEl.textContent = value;
+            row.appendChild(valueEl);
+
+            return row;
+        }
+
+        function criarTotalRow(label, value) {
+            var row = document.createElement('div');
+            row.className = 'card-total-row';
+
+            var labelEl = document.createElement('span');
+            labelEl.className = 'card-total-label';
+            labelEl.textContent = label;
+            row.appendChild(labelEl);
+
+            var valueEl = document.createElement('span');
+            valueEl.className = 'card-total-value';
+            valueEl.textContent = value;
+            row.appendChild(valueEl);
+
+            return row;
+        }
+
+        function calcularTempoDecorrido(dataStr) {
+            try {
+                var partes = dataStr.split(', ');
+                if (partes.length < 2) return null;
+
+                var dataParts = partes[0].split('/');
+                var timeParts = partes[1].split(':');
+
+                var dataObj = new Date(
+                    parseInt(dataParts[2]),
+                    parseInt(dataParts[1]) - 1,
+                    parseInt(dataParts[0]),
+                    parseInt(timeParts[0]),
+                    parseInt(timeParts[1]),
+                    parseInt(timeParts[2] || 0)
+                );
+
+                var agora = new Date();
+                var diffMs = agora - dataObj;
+                var diffMin = Math.floor(diffMs / 60000);
+
+                if (diffMin < 1) return 'agora';
+                if (diffMin < 60) return diffMin + 'min';
+
+                var diffHoras = Math.floor(diffMin / 60);
+                if (diffHoras < 24) return diffHoras + 'h';
+
+                return Math.floor(diffHoras / 24) + 'd';
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // ========================================
+        // MODAL DE CONFIRMAÇÃO
+        // ========================================
+        function abrirModalConfirmacao(numeroPedido) {
+            var pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+            var pedido = null;
+
+            for (var i = 0; i < pedidos.length; i++) {
+                if (pedidos[i].numero === numeroPedido) {
+                    pedido = pedidos[i];
+                    break;
+                }
+            }
+
+            if (!pedido) {
+                mostrarToast('danger', '❌ Pedido não encontrado!');
+                return;
+            }
+
+            pedidoParaConfirmar = numeroPedido;
+
+            var numFormatado = String(numeroPedido).padStart(4, '0');
+            var infoEl = document.getElementById('modalPedidoInfo');
+            infoEl.innerHTML = '<div class="modal-pedido-num">#' + numFormatado + ' - ' + pedido.cliente.nome + '</div>' +
+                '<div class="modal-pedido-detail">💰 Valor: R$ ' + pedido.total.toFixed(2) + '</div>' +
+                '<div class="modal-pedido-detail">📞 Tel: ' + pedido.cliente.telefone + '</div>';
+
+            var btnConfirm = document.getElementById('modalBtnConfirm');
+            btnConfirm.onclick = function() {
+                confirmarPixPedido(pedidoParaConfirmar);
+                fecharModal();
+            };
+
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function fecharModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            pedidoParaConfirmar = null;
+        }
+
+        // Fechar modal clicando fora
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) fecharModal();
+        });
+
+        // ========================================
+        // CONFIRMAR PIX
+        // ========================================
+        function confirmarPixPedido(numeroPedido) {
+            var pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+            var pedidoEncontrado = false;
+            var nomePedido = '';
+
+            for (var i = 0; i < pedidos.length; i++) {
+                if (pedidos[i].numero === numeroPedido) {
+                    pedidos[i].pixConfirmado = true;
+                    pedidos[i].horaConfirmacaoPix = new Date().toLocaleString('pt-BR');
+                    pedidos[i].pago = true;
+                    nomePedido = pedidos[i].cliente.nome;
+                    pedidoEncontrado = true;
+                    break;
+                }
+            }
+
+            if (pedidoEncontrado) {
+                localStorage.setItem('pedidos', JSON.stringify(pedidos));
+                carregarPedidos();
+
+                var numFormatado = String(numeroPedido).padStart(4, '0');
+                mostrarToast('success', '✅ PIX do pedido #' + numFormatado + ' (' + nomePedido + ') confirmado!');
+            } else {
+                mostrarToast('danger', '❌ Erro ao confirmar pedido!');
+            }
+        }
+
+        // ========================================
+        // TOAST NOTIFICATIONS
+        // ========================================
+        function mostrarToast(tipo, mensagem) {
+            var container = document.getElementById('toastContainer');
+
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + tipo;
+
+            var icons = {
+                success: '✅',
+                warning: '⚠️',
+                danger: '❌'
+            };
+
+            toast.innerHTML = '<span class="toast-icon">' + (icons[tipo] || 'ℹ️') + '</span>' +
+                '<span class="toast-text">' + mensagem + '</span>' +
+                '<button class="toast-close" onclick="removerToast(this.parentElement)">✕</button>';
+
+            container.appendChild(toast);
+
+            setTimeout(function() {
+                removerToast(toast);
+            }, 4000);
+        }
+
+        function removerToast(toast) {
+            if (!toast || !toast.parentElement) return;
+            toast.classList.add('removing');
+            setTimeout(function() {
+                if (toast.parentElement) toast.remove();
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
