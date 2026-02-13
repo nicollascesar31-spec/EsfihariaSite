@@ -557,15 +557,16 @@
 
     <section class="promo">
         <span class="promo-badge">PROMOCAO</span>
-        <h2>5% de Desconto no PIX!</h2>
-        <p>Pague via PIX e economize em cada pedido.</p>
+        <h2>🎉 Bem-vindo à Esfiharia!</h2>
+        <p>As melhores esfihas pré-históricas do Guarujá!</p>
     </section>
 
     <nav class="nav" id="mainNav">
         <div class="nav-tabs">
-            <a href="#secaoDoces" class="nav-tab active" id="navDoces">Doces</a>
-            <a href="#secaoSalgadas" class="nav-tab" id="navSalgadas">Salgadas</a>
-            <button class="nav-tab" onclick="toggleCart()" id="navCarrinho">Carrinho <span class="nav-badge" id="countCarrinho">0</span></button>
+            <a href="#secaoDoces" class="nav-tab active" id="navDoces">🍰 Doces</a>
+            <a href="#secaoSalgadas" class="nav-tab" id="navSalgadas">🧀 Salgadas</a>
+            <button class="nav-tab" onclick="toggleHistorico()" id="navHistorico">📋 Histórico</button>
+            <button class="nav-tab" onclick="toggleCart()" id="navCarrinho">🛒 Carrinho <span class="nav-badge" id="countCarrinho">0</span></button>
         </div>
     </nav>
     <div class="nav-spacer" id="navSpacer"></div>
@@ -579,7 +580,7 @@
             <div id="cartSummary" style="display:none">
                 <div class="cart-summary">
                     <div class="cart-summary-row"><span>Subtotal:</span><span id="cartSubtotal">R$ 0,00</span></div>
-                    <div class="cart-summary-row cart-summary-pix"><span>Com PIX (5% desc.):</span><span id="cartPixPrice">R$ 0,00</span></div>
+                    <div class="cart-summary-row" style="display:none;"><span>Com PIX (5% desc.):</span><span id="cartPixPrice">R$ 0,00</span></div>
                 </div>
             </div>
             <div class="cart-total-bar"><span>Total:</span><span id="totalPrice">R$ 0,00</span></div>
@@ -639,9 +640,9 @@
                             <div class="opt" id="optPagPix" onclick="selecionarPagamento('pix')">
                                 <div class="opt-icon">&#128179;</div>
                                 <div class="opt-info">
-                                    <div class="opt-title">PIX <span class="pix-tag">-5%</span></div>
-                                    <div class="opt-desc">Pagamento instantaneo com desconto</div>
-                                    <div class="opt-savings" id="pixSavingsDisplay">Economize no PIX!</div>
+                                    <div class="opt-title">PIX 💳</div>
+                                    <div class="opt-desc">Pagamento instantâneo</div>
+                                    <div class="opt-savings" id="pixSavingsDisplay" style="display:none;">Economize no PIX!</div>
                                 </div>
                                 <div class="opt-check"></div>
                             </div>
@@ -677,7 +678,7 @@
                 </div>
                 <div class="price-box">
                     <div class="price-row price-orig"><span>Valor original:</span><span id="originalPrice">R$ 0,00</span></div>
-                    <div class="price-row price-desc"><span>Desconto PIX (5%):</span><span id="discountValue">- R$ 0,00</span></div>
+                    <div class="price-row price-desc" style="display:none;"><span>Desconto PIX (5%):</span><span id="discountValue">- R$ 0,00</span></div>
                     <div class="price-sep"></div>
                     <div class="price-row price-final"><span>Valor a pagar:</span><span id="pixPrice">R$ 0,00</span></div>
                 </div>
@@ -701,6 +702,19 @@
 </p>
 <div class="pix-steps">
                 <button type="button" class="btn-g btn-outline-g" onclick="cancelPayment()" style="margin-top:0.8rem">Cancelar e Voltar</button>
+            </div>
+        </section>
+
+        <!-- HISTÓRICO DE COMPRAS -->
+        <section id="secaoHistorico" style="scroll-margin-top:60px; display:none;">
+            <div class="section-header">
+                <h2 class="section-title">HISTÓRICO DE COMPRAS</h2>
+                <p class="section-sub">Suas compras anteriores</p>
+            </div>
+            <div class="container">
+                <div id="historicoContent" style="background:rgba(255,255,255,0.93); border-radius:12px; padding:2rem; border:3px solid #8b7355;">
+                    <p class="texto-vazio">Nenhuma compra registrada ainda.</p>
+                </div>
             </div>
         </section>
 

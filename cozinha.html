@@ -552,6 +552,99 @@
         }
 
         /* ============================================
+           ANALYTICS PANEL - Ganhos e Perdas
+           ============================================ */
+        .analytics-panel {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .analytics-title {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .analytics-card {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .analytics-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+        }
+
+        .analytics-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow);
+            border-color: var(--success);
+        }
+
+        .analytics-period {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .analytics-content {
+            gap: 0.8rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .analytics-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .analytics-metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--success-light);
+        }
+
+        .metric-lucro .metric-value {
+            color: #00E676;
+            font-size: 1.4rem;
+        }
+
+        /* ============================================
            BARRA DE FILTROS E AÇÕES
            ============================================ */
         .controls-bar {
@@ -1622,6 +1715,81 @@
                     <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
                     <div class="stat-number" id="statFaturamento">R$ 0</div>
                     <div class="stat-label">Faturamento</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Análise de Ganhos e Perdas -->
+        <section class="analytics-panel">
+            <h3 class="analytics-title">💰 Análise de Ganhos e Perdas</h3>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-period">Hoje</div>
+                    <div class="analytics-content">
+                        <div class="analytics-metric">
+                            <span class="metric-label">Faturamento:</span>
+                            <span class="metric-value" id="hoje-faturamento">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric">
+                            <span class="metric-label">Custo:</span>
+                            <span class="metric-value" id="hoje-custo">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric metric-lucro">
+                            <span class="metric-label">Lucro:</span>
+                            <span class="metric-value" id="hoje-lucro">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-period">Semana</div>
+                    <div class="analytics-content">
+                        <div class="analytics-metric">
+                            <span class="metric-label">Faturamento:</span>
+                            <span class="metric-value" id="semana-faturamento">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric">
+                            <span class="metric-label">Custo:</span>
+                            <span class="metric-value" id="semana-custo">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric metric-lucro">
+                            <span class="metric-label">Lucro:</span>
+                            <span class="metric-value" id="semana-lucro">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-period">Mês</div>
+                    <div class="analytics-content">
+                        <div class="analytics-metric">
+                            <span class="metric-label">Faturamento:</span>
+                            <span class="metric-value" id="mes-faturamento">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric">
+                            <span class="metric-label">Custo:</span>
+                            <span class="metric-value" id="mes-custo">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric metric-lucro">
+                            <span class="metric-label">Lucro:</span>
+                            <span class="metric-value" id="mes-lucro">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-card">
+                    <div class="analytics-period">Ano</div>
+                    <div class="analytics-content">
+                        <div class="analytics-metric">
+                            <span class="metric-label">Faturamento:</span>
+                            <span class="metric-value" id="ano-faturamento">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric">
+                            <span class="metric-label">Custo:</span>
+                            <span class="metric-value" id="ano-custo">R$ 0,00</span>
+                        </div>
+                        <div class="analytics-metric metric-lucro">
+                            <span class="metric-label">Lucro:</span>
+                            <span class="metric-value" id="ano-lucro">R$ 0,00</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

@@ -177,6 +177,7 @@ function carregarPedidos() {
 
     // Atualizar interface
     atualizarEstatisticas();
+    atualizarAnalytics();
     atualizarContadoresFiltros();
     renderizarPedidos();
 }
@@ -1057,9 +1058,125 @@ function setTexto(id, valor) {
 }
 
 // ============================================================
+// ANÁLISE DE GANHOS E PERDAS
+// ============================================================
+
+var CUSTO_PRODUCAO = 2.15; // Custo médio de produção por esfiha
+
+function atualizarAnalytics() {
+    try {
+        var pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+        var hoje = new Date();
+        
+        // Inicializar arrays para cada período
+        var hojeData = {
+            faturamento: 0,
+            custo: 0,
+            itens: 0
+        };
+        
+        var semanaData = {
+            faturamento: 0,
+            custo: 0,
+            itens: 0
+        };
+        
+        var mesData = {
+            faturamento: 0,
+            custo: 0,
+            itens: 0
+        };
+        
+        var anoData = {
+            faturamento: 0,
+            custo: 0,
+            itens: 0
+        };
+        
+        // Processar cada pedido
+        for (var i = 0; i < pedidos.length; i++) {
+            var pedido = pedidos[i];
+            if (!pedido.data || !pedido.itens) continue;
+            
+            try {
+                var dataPedido = new Date(pedido.data);
+                
+                // Calcular totais por item
+                var totalItens = 0;
+                var totalFaturamento = pedido.total || 0;
+                
+                for (var j = 0; j < pedido.itens.length; j++) {
+                    totalItens += pedido.itens[j].quantidade || 0;
+                }
+                
+                var totalCusto = totalItens * CUSTO_PRODUCAO;
+                
+                // Verificar se é de hoje
+                if (dataPedido.toDateString() === hoje.toDateString()) {
+                    hojeData.faturamento += totalFaturamento;
+                    hojeData.custo += totalCusto;
+                    hojeData.itens += totalItens;
+                }
+                
+                // Verificar se é desta semana (últimos 7 dias)
+                var diffDias = Math.floor((hoje - dataPedido) / (1000 * 60 * 60 * 24));
+                if (diffDias >= 0 && diffDias < 7) {
+                    semanaData.faturamento += totalFaturamento;
+                    semanaData.custo += totalCusto;
+                    semanaData.itens += totalItens;
+                }
+                
+                // Verificar se é deste mês
+                if (dataPedido.getMonth() === hoje.getMonth() && 
+                    dataPedido.getFullYear() === hoje.getFullYear()) {
+                    mesData.faturamento += totalFaturamento;
+                    mesData.custo += totalCusto;
+                    mesData.itens += totalItens;
+                }
+                
+                // Verificar se é deste ano
+                if (dataPedido.getFullYear() === hoje.getFullYear()) {
+                    anoData.faturamento += totalFaturamento;
+                    anoData.custo += totalCusto;
+                    anoData.itens += totalItens;
+                }
+            } catch (e) {
+                // Ignorar pedidos com data inválida
+            }
+        }
+        
+        // Atualizar interface
+        atualizarCartaoAnalytics('hoje', hojeData);
+        atualizarCartaoAnalytics('semana', semanaData);
+        atualizarCartaoAnalytics('mes', mesData);
+        atualizarCartaoAnalytics('ano', anoData);
+        
+    } catch (e) {
+        console.error('Erro ao atualizar analytics:', e);
+    }
+}
+
+function atualizarCartaoAnalytics(periodo, dados) {
+    var faturamento = dados.faturamento;
+    var custo = dados.custo;
+    var lucro = faturamento - custo;
+    
+    setTexto(periodo + '-faturamento', 'R$ ' + faturamento.toFixed(2).replace('.', ','));
+    setTexto(periodo + '-custo', 'R$ ' + custo.toFixed(2).replace('.', ','));
+    
+    var lucrElement = document.getElementById(periodo + '-lucro');
+    if (lucrElement) {
+        var corLucro = lucro >= 0 ? '#00E676' : '#ff6b6b';
+        lucrElement.textContent = 'R$ ' + Math.abs(lucro).toFixed(2).replace('.', ',');
+        lucrElement.style.color = corLucro;
+    }
+}
+
+// ============================================================
 // INICIALIZACAO
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', function () {
     verificarSessao();
+    atualizarAnalytics();
 });

@@ -495,6 +495,13 @@ function renderizarResumoFinal() {
 function atualizarEconomiaPix() {
     var el = document.getElementById('pixSavingsDisplay');
     if (!el) return;
+    
+    // Se não há desconto PIX, ocultar o elemento
+    if (CONFIG.DESCONTO_PIX <= 0) {
+        el.style.display = 'none';
+        return;
+    }
+    
     var total = 0;
     for (var i = 0; i < carrinho.length; i++) {
         total += carrinho[i].precoTotal;
@@ -502,8 +509,9 @@ function atualizarEconomiaPix() {
     var economia = total * CONFIG.DESCONTO_PIX;
     if (economia > 0) {
         el.textContent = 'Voce economiza: R$ ' + economia.toFixed(2);
+        el.style.display = 'block';
     } else {
-        el.textContent = 'Economize no PIX!';
+        el.style.display = 'none';
     }
 }
 
@@ -1183,6 +1191,115 @@ function recuperarCarrinhoBackup() {
             }
         }
     } catch (e) {}
+}
+
+// ============================================================
+// HISTÓRICO DE COMPRAS
+// ============================================================
+
+function toggleHistorico() {
+    var historicoSection = document.getElementById('secaoHistorico');
+    if (!historicoSection) return;
+
+    if (historicoSection.style.display === 'none' || !historicoSection.style.display) {
+        historicoSection.style.display = 'block';
+        carregarHistorico();
+        setTimeout(function() {
+            historicoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    } else {
+        historicoSection.style.display = 'none';
+    }
+}
+
+function carregarHistorico() {
+    try {
+        var pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+        var historicoContent = document.getElementById('historicoContent');
+        
+        if (!historicoContent) return;
+
+        if (pedidos.length === 0) {
+            historicoContent.innerHTML = '<p class="texto-vazio">Nenhuma compra registrada ainda.</p>';
+            return;
+        }
+
+        var html = '<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">';
+        
+        // Reverter para mostrar compras mais recentes primeiro
+        for (var i = pedidos.length - 1; i >= 0; i--) {
+            var pedido = pedidos[i];
+            var dataFormatada = formatarData(pedido.data);
+            
+            // Calcular total de itens
+            var totalItens = 0;
+            for (var j = 0; j < pedido.itens.length; j++) {
+                totalItens += pedido.itens[j].quantidade;
+            }
+
+            var itemsHtml = '';
+            for (var j = 0; j < pedido.itens.length; j++) {
+                var item = pedido.itens[j];
+                itemsHtml += '<div style="font-size: 0.9rem; color: #5a4a3a; margin: 0.3rem 0;">';
+                itemsHtml += '<strong>' + item.nome + ':</strong> ' + item.quantidade + 'x R$ ' + item.preco.toFixed(2);
+                itemsHtml += '</div>';
+            }
+
+            var statusColor = pedido.concluido ? '#2ecc71' : (pedido.pago ? '#f39c12' : '#e74c3c');
+            var statusText = pedido.concluido ? '✓ Concluído' : (pedido.pago ? '⏳ Pago' : '⏳ Pendente');
+
+            html += '<div style="background: rgba(255,255,255,0.95); border-radius: 12px; padding: 1.5rem; border: 3px solid #8b7355; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">';
+            html += '<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">';
+            html += '<div>';
+            html += '<div style="font-size: 0.85rem; color: #999;">Pedido #' + (pedido.numero || i + 1) + '</div>';
+            html += '<div style="font-size: 0.9rem; color: #666; margin-top: 0.3rem;">' + dataFormatada + '</div>';
+            html += '</div>';
+            html += '<div style="background: ' + statusColor + '; color: white; padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.75rem; font-weight: bold;">' + statusText + '</div>';
+            html += '</div>';
+            html += '<div style="border-top: 1px solid #eee; padding-top: 1rem; margin-bottom: 1rem;">';
+            html += itemsHtml;
+            html += '</div>';
+            if (pedido.cliente) {
+                html += '<div style="font-size: 0.9rem; color: #5a4a3a; margin-bottom: 0.5rem;"><strong>Cliente:</strong> ' + pedido.cliente + '</div>';
+            }
+            if (pedido.observacao) {
+                html += '<div style="font-size: 0.9rem; color: #5a4a3a; margin-bottom: 0.5rem;"><strong>Obs:</strong> ' + pedido.observacao + '</div>';
+            }
+            html += '<div style="border-top: 1px solid #eee; padding-top: 1rem; margin-top: 1rem;">';
+            html += '<div style="font-size: 1.1rem; font-weight: bold; color: #d4551f; text-align: right;">Total: R$ ' + pedido.total.toFixed(2) + '</div>';
+            html += '</div>';
+            html += '</div>';
+        }
+
+        html += '</div>';
+        historicoContent.innerHTML = html;
+    } catch (e) {
+        console.error('Erro ao carregar histórico:', e);
+        var historicoContent = document.getElementById('historicoContent');
+        if (historicoContent) historicoContent.innerHTML = '<p class="texto-vazio">Erro ao carregar histórico.</p>';
+    }
+}
+
+function formatarData(dataString) {
+    try {
+        if (!dataString) return 'Data desconhecida';
+        
+        // Se já está no formato brasileiro, retorna como está
+        if (dataString.includes('/')) {
+            return dataString;
+        }
+        
+        var data = new Date(dataString);
+        var dia = String(data.getDate()).padStart(2, '0');
+        var mes = String(data.getMonth() + 1).padStart(2, '0');
+        var ano = data.getFullYear();
+        var horas = String(data.getHours()).padStart(2, '0');
+        var minutos = String(data.getMinutes()).padStart(2, '0');
+        
+        return dia + '/' + mes + '/' + ano + ' às ' + horas + ':' + minutos;
+    } catch (e) {
+        return dataString;
+    }
 }
 
 window.addEventListener('beforeunload', function(e) {
